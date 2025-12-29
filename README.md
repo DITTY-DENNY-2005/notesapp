@@ -42,4 +42,23 @@ python manage.py migrate
 python manage.py createsuperuser(optional)
 python manage.py runserver
 
-Open on browser http://127.0.0.1:8000/
+Open on browser http://127.0.0.1:8000/M
+
+---
+## PROJECT STRUCTURE
+
+loftynotes/
+│
+├── notes/
+│   ├── templates/
+│   │   └── notes/
+│   ├── views.py
+│   ├── models.py
+│   └── urls.py
+│
+├── static/
+│   └── css/
+│       └── style.css
+│
+├── manage.py
+└── README.md
