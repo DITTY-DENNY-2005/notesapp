@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Dashboard | LoftyNotes</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'notes/style.css' %}">
+</head>
+
+<body class="dashboard-bg">
+
+<nav class="topbar">
+    <div class="logo">LoftyNotes</div>
+
+    <div class="user-area">
+        <span>👤 {{ request.user.username }}</span>
+        <a href="{% url 'note_list' %}">Notes</a>
+        <a href="{% url 'logout' %}">Logout</a>
+    </div>
+</nav>
+
+<div class="dashboard-content">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

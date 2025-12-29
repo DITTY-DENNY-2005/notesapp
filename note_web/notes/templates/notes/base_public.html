@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Lofty Notes</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'notes/style.css' %}">
+    <script src="{% static 'notes/script.js' %}" defer></script>
+</head>
+
+<body class="public-bg">
+
+<!-- TOP NAVBAR (PUBLIC ONLY) -->
+<nav class="topbar">
+    <div class="logo">LoftyNotes</div>
+
+    <ul class="nav-tabs">
+        <li><a href="/?type=student">Student</a></li>
+        <li><a href="/?type=teacher">Teacher</a></li>
+        <li><a href="/?type=personal">Personal</a></li>
+    </ul>
+
+    
+</nav>
+
+<!-- PAGE CONTENT -->
+<div class="public-content">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+{% extends "notes/base.html" %}
+
+{% block content %}
+
+<!-- HEADER ROW -->
+<div class="notes-header">
+    <h1>Your Notes</h1>
+    <a href="{% url 'add_note' %}" class="add-btn">+ Add Note</a>
+</div>
+
+<!-- NOTES GRID -->
+<div class="notes-container">
+
+    {% if notes %}
+        {% for note in notes %}
+            <div class="note-card c{{ forloop.counter|add:'0'|divisibleby:4|yesno:'1,2,3,4' }}">
+
+                <!-- LOCKED NOTE -->
+                {% if note.is_locked %}
+    <span class="lock">🔒 Locked</span>
+    <h3>{{ note.title }}</h3>
+    <a href="{% url 'unlock_note' note.id %}" class="open-link">
+        Unlock →
+    </a>
+{% else %}
+    <h3>{{ note.title }}</h3>
+    <a href="{% url 'view_note' note.id %}" class="open-link">
+        Open →
+    </a>
+{% endif %}
+
+            </div>
+        {% endfor %}
+    {% else %}
+        <p class="empty">No notes yet. Add your first note ✨</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "notes/base_public.html" %}
+
+{% block content %}
+<div class="hero-wrapper">
+    <div class="hero">
+
+        <h1>{{ title }}</h1>
+
+        <p>
+            {{ subtitle }}
+        </p>
+
+        <div class="hero-actions">
+            <a href="{% url 'register' %}" class="action-box primary-box">Get Started</a>
+            <a href="{% url 'login' %}" class="action-box secondary-box">Log In</a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

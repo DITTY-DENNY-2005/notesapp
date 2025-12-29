@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>LoftyNotes</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'notes/style.css' %}">
+</head>
+
+<body class="main-bg">
+
+<div class="topbar">
+    <div class="logo">LoftyNotes</div>
+
+    <div class="user-area">
+        👤 {{ request.user.username }}
+        <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+
+    </div>
+</div>
+
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>
